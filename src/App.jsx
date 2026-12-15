@@ -19,157 +19,199 @@ const places = [
 ];
 const placeDetails = {
   "Bodh Gaya": {
-    description:
-      "Bodh Gaya is a major Buddhist pilgrimage destination associated with the enlightenment of Gautama Buddha.",
-    attractions: [
-      "Mahabodhi Temple",
-      "Bodhi Tree",
-      "Great Buddha Statue",
-      "Buddhist monasteries",
+    description: "Bodh Gaya is the holiest Buddhist pilgrimage site in the world.",
+    image: "https://www.tusktravel.com/blog/wp-content/uploads/2020/01/Travel-Guide-Buddha-temple-Bodhgaya-Bihar.jpg",
+    imageAlt: "Mahabodhi Temple at Bodh Gaya",
+    famous: "Bodh Gaya is where Prince Siddhartha is believed to have attained enlightenment under the Bodhi Tree and become the Buddha. The Mahabodhi Temple Complex is a UNESCO World Heritage Site.",
+    points: [
+      "The Mahabodhi Temple is about 50 m high.",
+      "The Bodhi Tree is believed to descend from the original tree.",
+      "Buddhists from many countries visit to pray and meditate.",
+      "It is one of the four holy sites linked to the Buddha's life.",
     ],
+    attractions: ["Mahabodhi Temple", "Bodhi Tree", "Great Buddha Statue"],
   },
-
   "Nalanda University": {
-    description:
-      "Explore the archaeological ruins of ancient Nalanda, a renowned centre of Buddhist learning. This destination refers to the ancient university ruins.",
-    attractions: [
-      "Ancient university ruins",
-      "Nalanda Archaeological Museum",
-      "Xuanzang Memorial",
+    description: "Nalanda University is the ruined site of an ancient centre of learning.",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMv8g2Z8cqXjQdW0wH3fwwqRxLviSVVOnjlM4h1-jHcgT9MWc3e1EQMRD5&s=10",
+    imageAlt: "Ruins of ancient Nalanda University",
+    famous: "Nalanda was founded in the 5th century CE under the Gupta dynasty. It is considered the earliest planned university of the Indian subcontinent and is a UNESCO World Heritage Site.",
+    points: [
+      "Founded by Kumaragupta I of the Gupta dynasty.",
+      "It was a major Buddhist centre of learning.",
+      "The site has monasteries and a tall brick stupa.",
+      "The stupa was enlarged seven times.",
     ],
+    attractions: ["Excavated monasteries", "Great stupa", "Nalanda Museum area"],
   },
-
-  "Rajgir": {
-    description:
-      "Rajgir brings together historic monuments, Buddhist heritage, hills and scenic experiences.",
-    attractions: [
-      "Vishwa Shanti Stupa",
-      "Gridhakuta Hill",
-      "Venuvana",
-      "Ghora Katora Lake",
+  Rajgir: {
+    description: "Rajgir is the ancient city of Rajagriha, surrounded by green hills.",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-prKxSng5DkPbbjE6GEmOjXkFpZZ01ecNxiHnaMipaw&s=10",
+    imageAlt: "Hills and ancient ruins at Rajgir",
+    famous: "Rajgir was the first capital of the ancient kingdom of Magadha. It is important to Buddhism and Jainism and is known for its hot springs.",
+    points: [
+      "Gridhakuta (Vulture Peak) is where the Buddha stayed and taught.",
+      "The Cyclopean Wall once surrounded the old city.",
+      "Vishwa Shanti Stupa is a large white peace monument.",
+      "The Mahabharata mentions the city through King Jarasandha.",
     ],
+    attractions: ["Gridhakuta", "Cyclopean Wall", "Vishwa Shanti Stupa", "Hot springs", "Venuvan"],
   },
-
-  "Patna": {
-    description:
-      "Explore Bihar's capital through its museums, historic landmarks and spiritual destinations.",
-    attractions: [
-      "Golghar",
-      "Bihar Museum",
-      "Buddha Smriti Park",
-      "Patna Sahib",
+  Patna: {
+    description: "Patna is Bihar's capital and one of the world's oldest continuously inhabited cities.",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKcFfRretGWftfAsEGmwZ5-D7kfx8hr6x7xdlHJTsV0w&s=10",
+    imageAlt: "Patna city landmark",
+    famous: "Patna was ancient Pataliputra, a capital of mighty empires. Today it mixes ancient ruins, libraries, gurdwaras and museums.",
+    points: [
+      "Kumrahar contains ruins of ancient Pataliputra.",
+      "Golghar is a famous historic granary.",
+      "Khuda Bakhsh Oriental Library has rare manuscripts.",
+      "Patna Sahib and Bihar Museum are nearby.",
     ],
+    attractions: ["Golghar", "Kumrahar", "Khuda Bakhsh Library", "Patna Sahib"],
   },
-
-  "Vaishali": {
-    description:
-      "Vaishali is an important heritage destination with Buddhist archaeological sites and an Ashokan pillar at Kolhua.",
-    attractions: [
-      "Ashokan Pillar at Kolhua",
-      "Buddha Relic Stupa",
-      "World Peace Pagoda",
-      "Vaishali Archaeological Museum",
+  Vaishali: {
+    description: "Vaishali is an ancient city linked with the Buddha and early republican government.",
+    image: "https://www.shrineyatra.com/wp-content/uploads/2023/07/Places-to-Visit-in-Vaishali.jpg",
+    imageAlt: "Ashoka Pillar at Vaishali",
+    famous: "Vaishali was the capital of the Vajjika League, considered one of the first examples of a republic. The Buddha is said to have given his last sermon here.",
+    points: [
+      "The Ashoka Pillar topped with a lion stands here.",
+      "The Relic Stupa is an important Buddhist site.",
+      "Ananda Stupa was built by the Licchavis.",
+      "It is also important in Jain tradition.",
     ],
+    attractions: ["Ashoka Pillar", "Relic Stupa", "Ananda Stupa"],
   },
-
-  "Vikramshila": {
-    description:
-      "Visit the archaeological remains of Vikramshila, an important ancient Buddhist centre of learning.",
-    attractions: [
-      "Ancient university ruins",
-      "Excavated monastic remains",
-      "Archaeological site",
+  Vikramshila: {
+    description: "Vikramshila is the ruined site of an ancient Buddhist university.",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVtZ_VGKtl4Oc3zp_yrXlR4Nf5pnMISTxzfglHdQQjgA&s=10",
+    imageAlt: "Ruins of Vikramshila monastery",
+    famous: "Vikramshila was founded by King Dharmapala of the Pala dynasty between the late 8th and early 9th centuries. It was a major centre of Buddhist learning.",
+    points: [
+      "It is at Antichak near Kahalgaon in Bhagalpur district.",
+      "Excavations found a large square monastery.",
+      "A cruciform stupa stands at its centre.",
+      "The site also has a library building and votive stupas.",
     ],
+    attractions: ["Monastery ruins", "Central stupa", "Votive stupas"],
   },
-
   "Valmiki National Park": {
-    description:
-      "Discover the forest and wildlife landscapes of the Valmiki protected area. Check official permissions and current visitor arrangements before travelling.",
-    attractions: [
-      "Valmiki Tiger Reserve",
-      "Forest landscapes",
-      "Permitted wildlife-viewing experiences",
+    description: "Valmiki National Park is a forest reserve in West Champaran.",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRb6tzIGiI1qLEVHdjcShQlZWrmVurCmpNxuOFMJi81paWgnfFma89DhyM&s=10",
+    imageAlt: "Forest at Valmiki National Park",
+    famous: "It is Bihar's only tiger reserve and national park, part of the Himalayan Terai forests. Bihar government data records tigers rising from 10 in 2006 to 54 in 2023.",
+    points: [
+      "Tigers, leopards and sloth bears live here.",
+      "It is in the north-western part of Bihar.",
+      "It forms part of a large tiger conservation landscape.",
+      "It is a good place for nature lovers.",
     ],
+    attractions: ["Forest safari area", "Wildlife viewing", "Madanpur forest block"],
   },
-
-  "Pawapuri": {
-    description:
-      "Pawapuri is a major Jain pilgrimage destination associated with Mahavira's nirvana. Jal Mandir is one of its best-known landmarks.",
-    attractions: [
-      "Jal Mandir",
-      "Samosaran Temple",
-      "Jain pilgrimage sites",
+  Pawapuri: {
+    description: "Pawapuri is a sacred Jain pilgrimage place near Rajgir.",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqfml1zufAV0KtWK6lQ9_J-Rk81uTqhSDJMlwsIATAYbj9v40lB6WN87w&s=10",
+    imageAlt: "Jal Mandir at Pawapuri",
+    famous: "Pawapuri is believed to be where Lord Mahavira, the 24th Tirthankara, attained nirvana. The white Jal Mandir stands in a lotus pond.",
+    points: [
+      "Jal Mandir marks the place linked with Mahavira's cremation.",
+      "Mahavira's footprint (Charan Paduka) is worshipped here.",
+      "Pawapuri is about 19 km from Rajgir.",
+      "It is one of the holiest Jain sites.",
     ],
+    attractions: ["Jal Mandir", "Lotus pond", "Samosharan Temple"],
   },
-
   "Kesaria Stupa": {
-    description:
-      "Kesaria Stupa is a major Buddhist archaeological monument. Explore its historic setting and surviving brick structures.",
-    attractions: [
-      "Kesaria Stupa",
-      "Ancient brick terraces",
-      "Buddhist archaeological remains",
+    description: "Kesaria Stupa is a giant Buddhist stupa in East Champaran.",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDVE7g0HsECMzCPde9Lif_w7YgZePftDOHmPV4NUHU0w&s=10",
+    imageAlt: "Kesaria Stupa",
+    famous: "Bihar Tourism describes Kesaria as one of the tallest and largest Buddhist stupas in the world, about 104 feet high.",
+    points: [
+      "It was excavated by the Archaeological Survey of India.",
+      "It has several tiers with Buddha figures.",
+      "It stands near the Gandak River.",
+      "It is on the Buddhist circuit.",
     ],
+    attractions: ["Main stupa", "Excavated terraces", "Buddhist heritage area"],
   },
-
   "Barabar Caves": {
-    description:
-      "Explore ancient rock-cut caves associated with the Mauryan period and known for their stone craftsmanship.",
-    attractions: [
-      "Rock-cut cave entrances",
-      "Polished stone interiors",
-      "Ancient cave architecture",
+    description: "Barabar Caves are ancient caves cut into granite hills.",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQg0MZRodhSpY5a_027En5IzbLuZCOd7JeJzbDqGm2Qjw&s=10",
+    imageAlt: "Lomas Rishi cave entrance",
+    famous: "They are the oldest surviving rock-cut caves in India, from the Maurya period (322–185 BCE). Some have Ashokan inscriptions.",
+    points: [
+      "There are four caves: Karan Chaupar, Lomas Rishi, Sudama and Visvakarma.",
+      "Sudama Cave was dedicated by Ashoka in 261 BCE.",
+      "Lomas Rishi has a carved elephant frieze.",
+      "The caves influenced later rock-cut architecture.",
     ],
+    attractions: ["Lomas Rishi Cave", "Sudama Cave", "Karan Chaupar Cave"],
   },
-
   "Rohtas Fort": {
-    description:
-      "Explore Rohtas Fort as a heritage destination. Confirm current access arrangements and local visitor guidance before your trip.",
-    attractions: [
-      "Fort architecture",
-      "Historic fortifications",
-      "Heritage exploration",
+    description: "Rohtas Fort is a hill fort in the Son River valley.",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZe9z2cTACvIOBXTdmr4bJxJ8iGU9lVB1hP_NIccLe3A&s=10",
+    imageAlt: "Gateway of Rohtasgarh Fort",
+    famous: "Rohtasgarh is an old hill fort in Rohtas district. In 1558 CE Raja Man Singh, Akbar's governor, made it his headquarters because of its natural defences.",
+    points: [
+      "Man Singh built the palace Mahal Sarai.",
+      "He also repaired the fort and made Persian-style gardens.",
+      "The fort's gateways have stone carvings of elephants.",
+      "It is a good place for history and hill views.",
     ],
+    attractions: ["Fort gateways", "Mahal Sarai", "Hilltop views"],
   },
-
   "Kakolat Waterfall": {
-    description:
-      "Kakolat Waterfall is a nature and adventure destination in Bihar. Check current access and local safety guidance before visiting.",
-    attractions: [
-      "Waterfall views",
-      "Surrounding natural scenery",
-      "Nature photography",
+    description: "Kakolat Waterfall is a scenic waterfall in Nawada district.",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2OtAFec9832OV4lE6i6zifkj68hzzRot3g8XcG9LloA&s=10",
+    imageAlt: "Kakolat Waterfall",
+    famous: "Water falls from about 150 to 160 feet and forms a natural pool below. Legend says the Pandavas visited during exile and freed a king cursed to live as a python.",
+    points: [
+      "It is near the Bihar–Jharkhand border.",
+      "It is about 33 km from Nawada by Bihar Tourism's description.",
+      "It is popular in summer.",
+      "Be careful near slippery rocks and deep water.",
     ],
+    attractions: ["Main waterfall", "Natural pool", "Hill forest"],
   },
-
   "Mundeshwari Temple": {
-    description:
-      "Mundeshwari Temple is a historic Hindu temple in Kaimur, known for its distinctive octagonal architecture.",
-    attractions: [
-      "Mundeshwari Temple",
-      "Octagonal temple architecture",
-      "Mundeshwari Hill",
+    description: "Mundeshwari Temple is an ancient hilltop temple in Kaimur.",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToOiDzpM8MhNubwju3ATpbRvx65fjNGR3R1p-KcF65yA&s=10",
+    imageAlt: "Mundeshwari Temple in Kaimur",
+    famous: "It is called the oldest functional temple in the world. The Archaeological Survey of India dates it to 108 CE, and it has been a protected monument since 1915.",
+    points: [
+      "It is dedicated to Shiva and Shakti.",
+      "It stands on Mundeshwari Hill near the Son River.",
+      "The stone temple has an octagonal plan.",
+      "Worship is said to have continued without a break.",
     ],
+    attractions: ["Main temple", "Hill views", "Ancient stone carvings"],
   },
-
   "Patna Sahib": {
-    description:
-      "Takhat Sri Harimandir Ji Patna Sahib is a major Sikh pilgrimage destination marking the birthplace of Guru Gobind Singh Ji.",
-    attractions: [
-      "Takhat Sri Harimandir Ji",
-      "Gurudwara architecture",
-      "Sikh spiritual heritage",
+    description: "Takht Sri Patna Sahib is a major Sikh holy place in Patna.",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_WHJGCs07QrrkP1aDStxcdon2L1w439M7Eev6s8zAQg&s=10",
+    imageAlt: "Takht Sri Patna Sahib gurdwara",
+    famous: "It marks the birthplace of Guru Gobind Singh, the tenth Sikh Guru, born here on 22 December 1666. It is one of the five Takhts (seats of authority) of Sikhism.",
+    points: [
+      "Guru Nanak and Guru Tegh Bahadur also visited Patna.",
+      "The present shrine was built in the 1950s.",
+      "It attracts Sikh pilgrims from many places.",
+      "Respect temple customs and cover your head inside.",
     ],
+    attractions: ["Takht Sri Harmandir Sahib", "Langar hall", "Heritage relics"],
   },
-
   "Bihar Museum": {
-    description:
-      "Bihar Museum in Patna presents the state's cultural, artistic and historical heritage through its galleries and collections.",
-    attractions: [
-      "History galleries",
-      "Art and sculpture collections",
-      "Cultural exhibits",
+    description: "Bihar Museum is a modern museum on Bailey Road in Patna.",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdqJF3W-iZBrRRNRmQIyvtwGHxf0Xj4tRKgJXja3T0Og&s=10",
+    imageAlt: "Bihar Museum building in Patna",
+    famous: "The museum opened in stages from 2015, and all galleries were open by October 2017. Its best-known object is the ancient Didarganj Yakshi sculpture.",
+    points: [
+      "It has history, art, regional and contemporary galleries.",
+      "It also has a Bihari Diaspora gallery.",
+      "There is a children's section.",
+      "Gallery A covers the Mauryan period and Ashoka.",
     ],
+    attractions: ["Didarganj Yakshi", "History galleries", "Children's gallery"],
   },
 };
 export default function App() {
@@ -435,6 +477,19 @@ export default function App() {
           max-height: 90vh;
           overflow: auto;
         }
+                  .tourism .place-photo { margin: 16px 0; }
+        .tourism .place-photo img {
+          width: 100%;
+          max-height: 260px;
+          object-fit: cover;
+          border-radius: 12px;
+          display: block;
+        }
+        .tourism .place-photo figcaption {
+          font-size: 12px;
+          opacity: 0.7;
+          margin-top: 4px;
+        }
         @media (max-width: 600px) {
           .tourism .hero { padding: 60px 24px; }
           .tourism .links { gap: 14px; font-size: 14px; }
@@ -567,10 +622,7 @@ export default function App() {
         Bihar Tourism – Explore Bihar | Independent student project
       </footer>
       {selected && (
-        <div
-          className="overlay"
-          onClick={() => setSelected(null)}
-        >
+        <div className="overlay" onClick={() => setSelected(null)}>
           <section
             className="dialog"
             role="dialog"
@@ -585,10 +637,7 @@ export default function App() {
           >
             <span className="tag">{selected.type}</span>
 
-            <h2
-              id="destination-title"
-              style={{ marginTop: "18px" }}
-            >
+            <h2 id="destination-title" style={{ marginTop: "18px" }}>
               {selected.name}
             </h2>
 
@@ -596,6 +645,39 @@ export default function App() {
               {placeDetails[selected.name]?.description ||
                 "Destination information is being updated."}
             </p>
+
+            {placeDetails[selected.name]?.image && (
+              <figure className="place-photo">
+                <img
+                  src={placeDetails[selected.name].image}
+                  alt={
+                    placeDetails[selected.name].imageAlt || selected.name
+                  }
+                  loading="lazy"
+                  onError={(e) => {
+                    e.currentTarget.style.display = "none";
+                  }}
+                />
+              </figure>
+            )}
+
+            {placeDetails[selected.name]?.famous && (
+              <>
+                <h3>Why it is famous</h3>
+                <p>{placeDetails[selected.name].famous}</p>
+              </>
+            )}
+
+            {placeDetails[selected.name]?.points && (
+              <>
+                <h3>Important points</h3>
+                <ul>
+                  {placeDetails[selected.name].points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              </>
+            )}
 
             <h3>What to explore</h3>
 
