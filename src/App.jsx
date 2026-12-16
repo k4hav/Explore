@@ -1,4 +1,6 @@
 import { useState } from "react";
+import TripTools from "./TripTools";
+import SiteExtras from "./SiteExtras";
 
 const places = [
   ["Bodh Gaya", "Religious Places"],
@@ -255,7 +257,8 @@ export default function App() {
   const [selected, setSelected] = useState(null);
   const [darkMode, setDarkMode] = useState(false);
   const [shareMessage, setShareMessage] = useState("");
-
+  const [shareMessage, setShareMessage] = useState("");
+  const [cityView, setCityView] = useState(null);
   const categories = [
     "All",
     "Historical Places",
@@ -717,6 +720,15 @@ export default function App() {
                 Bihar Tourism website
               </a>
             </div>
+            {cityPlaces[selected.name] && (
+              <button
+                type="button"
+                className="button"
+                onClick={() => setCityView(selected.name)}
+              >
+                See all places in {selected.name} →
+              </button>
+            )}
 
             <p className="muted">
               Online bookings and package prices are not
