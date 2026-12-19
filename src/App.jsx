@@ -1,252 +1,21 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import "./features.css";
+import BiharMap from "./BiharMap.jsx";
+import TripPlanner from "./TripPlanner.jsx";
+import { places, placeDetails, categories, coords } from "./data.js";
+import {
+  driveHours,
+  formatHours,
+  haversineKm,
+  nearbyPlaces,
+  optimiseOrder,
+  pathKm,
+  roadKm,
+  splitIntoDays,
+  tripFromHash,
+} from "./planner.js";
 
-const places = [
-  ["Bodh Gaya", "Religious Places"],
-  ["Nalanda University", "Historical Places"],
-  ["Rajgir", "Historical Places"],
-  ["Patna", "Museums and Culture"],
-  ["Vaishali", "Historical Places"],
-  ["Vikramshila", "Historical Places"],
-  ["Valmiki National Park", "Nature and Wildlife"],
-  ["Pawapuri", "Religious Places"],
-  ["Kesaria Stupa", "Historical Places"],
-  ["Barabar Caves", "Historical Places"],
-  ["Rohtas Fort", "Historical Places"],
-  ["Kakolat Waterfall", "Adventure Tourism"],
-  ["Mundeshwari Temple", "Religious Places"],
-  ["Patna Sahib", "Religious Places"],
-  ["Bihar Museum", "Museums and Culture"],
-];
-
-const placeDetails = {
-  "Bodh Gaya": {
-    description: "Bodh Gaya is the holiest Buddhist pilgrimage site in the world.",
-    image: "https://www.tusktravel.com/blog/wp-content/uploads/2020/01/Travel-Guide-Buddha-temple-Bodhgaya-Bihar.jpg",
-    imageAlt: "Mahabodhi Temple at Bodh Gaya",
-    famous: "Bodh Gaya is where Prince Siddhartha is believed to have attained enlightenment under the Bodhi Tree and become the Buddha. The Mahabodhi Temple Complex is a UNESCO World Heritage Site.",
-    points: [
-      "The Mahabodhi Temple is about 50 m high.",
-      "The Bodhi Tree is believed to descend from the original tree.",
-      "Buddhists from many countries visit to pray and meditate.",
-      "It is one of the four holy sites linked to the Buddha's life.",
-    ],
-    attractions: ["Mahabodhi Temple", "Bodhi Tree", "Great Buddha Statue"],
-  },
-  "Nalanda University": {
-    description: "Nalanda University is the ruined site of an ancient centre of learning.",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMv8g2Z8cqXjQdW0wH3fwwqRxLviSVVOnjlM4h1-jHcgT9MWc3e1EQMRD5&s=10",
-    imageAlt: "Ruins of ancient Nalanda University",
-    famous: "Nalanda was founded in the 5th century CE under the Gupta dynasty. It is considered the earliest planned university of the Indian subcontinent and is a UNESCO World Heritage Site.",
-    points: [
-      "Founded by Kumaragupta I of the Gupta dynasty.",
-      "It was a major Buddhist centre of learning.",
-      "The site has monasteries and a tall brick stupa.",
-      "The stupa was enlarged seven times.",
-    ],
-    attractions: ["Excavated monasteries", "Great stupa", "Nalanda Museum area"],
-  },
-  Rajgir: {
-    description: "Rajgir is the ancient city of Rajagriha, surrounded by green hills.",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-prKxSng5DkPbbjE6GEmOjXkFpZZ01ecNxiHnaMipaw&s=10",
-    imageAlt: "Hills and ancient ruins at Rajgir",
-    famous: "Rajgir was the first capital of the ancient kingdom of Magadha. It is important to Buddhism and Jainism and is known for its hot springs.",
-    points: [
-      "Gridhakuta (Vulture Peak) is where the Buddha stayed and taught.",
-      "The Cyclopean Wall once surrounded the old city.",
-      "Vishwa Shanti Stupa is a large white peace monument.",
-      "The Mahabharata mentions the city through King Jarasandha.",
-    ],
-    attractions: ["Gridhakuta", "Cyclopean Wall", "Vishwa Shanti Stupa", "Hot springs", "Venuvan"],
-  },
-  Patna: {
-    description: "Patna is Bihar's capital and one of the world's oldest continuously inhabited cities.",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKcFfRretGWftfAsEGmwZ5-D7kfx8hr6x7xdlHJTsV0w&s=10",
-    imageAlt: "Patna city landmark",
-    famous: "Patna was ancient Pataliputra, a capital of mighty empires. Today it mixes ancient ruins, libraries, gurdwaras and museums.",
-    points: [
-      "Kumrahar contains ruins of ancient Pataliputra.",
-      "Golghar is a famous historic granary.",
-      "Khuda Bakhsh Oriental Library has rare manuscripts.",
-      "Patna Sahib and Bihar Museum are nearby.",
-    ],
-    attractions: ["Golghar", "Kumrahar", "Khuda Bakhsh Library", "Patna Sahib"],
-  },
-  Vaishali: {
-    description: "Vaishali is an ancient city linked with the Buddha and early republican government.",
-    image: "https://www.shrineyatra.com/wp-content/uploads/2023/07/Places-to-Visit-in-Vaishali.jpg",
-    imageAlt: "Ashoka Pillar at Vaishali",
-    famous: "Vaishali was the capital of the Vajjika League, considered one of the first examples of a republic. The Buddha is said to have given his last sermon here.",
-    points: [
-      "The Ashoka Pillar topped with a lion stands here.",
-      "The Relic Stupa is an important Buddhist site.",
-      "Ananda Stupa was built by the Licchavis.",
-      "It is also important in Jain tradition.",
-    ],
-    attractions: ["Ashoka Pillar", "Relic Stupa", "Ananda Stupa"],
-  },
-  Vikramshila: {
-    description: "Vikramshila is the ruined site of an ancient Buddhist university.",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVtZ_VGKtl4Oc3zp_yrXlR4Nf5pnMISTxzfglHdQQjgA&s=10",
-    imageAlt: "Ruins of Vikramshila monastery",
-    famous: "Vikramshila was founded by King Dharmapala of the Pala dynasty between the late 8th and early 9th centuries. It was a major centre of Buddhist learning.",
-    points: [
-      "It is at Antichak near Kahalgaon in Bhagalpur district.",
-      "Excavations found a large square monastery.",
-      "A cruciform stupa stands at its centre.",
-      "The site also has a library building and votive stupas.",
-    ],
-    attractions: ["Monastery ruins", "Central stupa", "Votive stupas"],
-  },
-  "Valmiki National Park": {
-    description: "Valmiki National Park is a forest reserve in West Champaran.",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRb6tzIGiI1qLEVHdjcShQlZWrmVurCmpNxuOFMJi81paWgnfFma89DhyM&s=10",
-    imageAlt: "Forest at Valmiki National Park",
-    famous: "It is Bihar's only tiger reserve and national park, part of the Himalayan Terai forests. Bihar government data records tigers rising from 10 in 2006 to 54 in 2023.",
-    points: [
-      "Tigers, leopards and sloth bears live here.",
-      "It is in the north-western part of Bihar.",
-      "It forms part of a large tiger conservation landscape.",
-      "It is a good place for nature lovers.",
-    ],
-    attractions: ["Forest safari area", "Wildlife viewing", "Madanpur forest block"],
-  },
-  Pawapuri: {
-    description: "Pawapuri is a sacred Jain pilgrimage place near Rajgir.",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqfml1zufAV0KtWK6lQ9_J-Rk81uTqhSDJMlwsIATAYbj9v40lB6WN87w&s=10",
-    imageAlt: "Jal Mandir at Pawapuri",
-    famous: "Pawapuri is believed to be where Lord Mahavira, the 24th Tirthankara, attained nirvana. The white Jal Mandir stands in a lotus pond.",
-    points: [
-      "Jal Mandir marks the place linked with Mahavira's cremation.",
-      "Mahavira's footprint (Charan Paduka) is worshipped here.",
-      "Pawapuri is about 19 km from Rajgir.",
-      "It is one of the holiest Jain sites.",
-    ],
-    attractions: ["Jal Mandir", "Lotus pond", "Samosharan Temple"],
-  },
-  "Kesaria Stupa": {
-    description: "Kesaria Stupa is a giant Buddhist stupa in East Champaran.",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDVE7g0HsECMzCPde9Lif_w7YgZePftDOHmPV4NUHU0w&s=10",
-    imageAlt: "Kesaria Stupa",
-    famous: "Bihar Tourism describes Kesaria as one of the tallest and largest Buddhist stupas in the world, about 104 feet high.",
-    points: [
-      "It was excavated by the Archaeological Survey of India.",
-      "It has several tiers with Buddha figures.",
-      "It stands near the Gandak River.",
-      "It is on the Buddhist circuit.",
-    ],
-    attractions: ["Main stupa", "Excavated terraces", "Buddhist heritage area"],
-  },
-  "Barabar Caves": {
-    description: "Barabar Caves are ancient caves cut into granite hills.",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQg0MZRodhSpY5a_027En5IzbLuZCOd7JeJzbDqGm2Qjw&s=10",
-    imageAlt: "Lomas Rishi cave entrance",
-    famous: "They are the oldest surviving rock-cut caves in India, from the Maurya period (322–185 BCE). Some have Ashokan inscriptions.",
-    points: [
-      "There are four caves: Karan Chaupar, Lomas Rishi, Sudama and Visvakarma.",
-      "Sudama Cave was dedicated by Ashoka in 261 BCE.",
-      "Lomas Rishi has a carved elephant frieze.",
-      "The caves influenced later rock-cut architecture.",
-    ],
-    attractions: ["Lomas Rishi Cave", "Sudama Cave", "Karan Chaupar Cave"],
-  },
-  "Rohtas Fort": {
-    description: "Rohtas Fort is a hill fort in the Son River valley.",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZe9z2cTACvIOBXTdmr4bJxJ8iGU9lVB1hP_NIccLe3A&s=10",
-    imageAlt: "Gateway of Rohtasgarh Fort",
-    famous: "Rohtasgarh is an old hill fort in Rohtas district. In 1558 CE Raja Man Singh, Akbar's governor, made it his headquarters because of its natural defences.",
-    points: [
-      "Man Singh built the palace Mahal Sarai.",
-      "He also repaired the fort and made Persian-style gardens.",
-      "The fort's gateways have stone carvings of elephants.",
-      "It is a good place for history and hill views.",
-    ],
-    attractions: ["Fort gateways", "Mahal Sarai", "Hilltop views"],
-  },
-  "Kakolat Waterfall": {
-    description: "Kakolat Waterfall is a scenic waterfall in Nawada district.",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2OtAFec9832OV4lE6i6zifkj68hzzRot3g8XcG9LloA&s=10",
-    imageAlt: "Kakolat Waterfall",
-    famous: "Water falls from about 150 to 160 feet and forms a natural pool below. Legend says the Pandavas visited during exile and freed a king cursed to live as a python.",
-    points: [
-      "It is near the Bihar–Jharkhand border.",
-      "It is about 33 km from Nawada by Bihar Tourism's description.",
-      "It is popular in summer.",
-      "Be careful near slippery rocks and deep water.",
-    ],
-    attractions: ["Main waterfall", "Natural pool", "Hill forest"],
-  },
-  "Mundeshwari Temple": {
-    description: "Mundeshwari Temple is an ancient hilltop temple in Kaimur.",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToOiDzpM8MhNubwju3ATpbRvx65fjNGR3R1p-KcF65yA&s=10",
-    imageAlt: "Mundeshwari Temple in Kaimur",
-    famous: "It is called the oldest functional temple in the world. The Archaeological Survey of India dates it to 108 CE, and it has been a protected monument since 1915.",
-    points: [
-      "It is dedicated to Shiva and Shakti.",
-      "It stands on Mundeshwari Hill near the Son River.",
-      "The stone temple has an octagonal plan.",
-      "Worship is said to have continued without a break.",
-    ],
-    attractions: ["Main temple", "Hill views", "Ancient stone carvings"],
-  },
-  "Patna Sahib": {
-    description: "Takht Sri Patna Sahib is a major Sikh holy place in Patna.",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_WHJGCs07QrrkP1aDStxcdon2L1w439M7Eev6s8zAQg&s=10",
-    imageAlt: "Takht Sri Patna Sahib gurdwara",
-    famous: "It marks the birthplace of Guru Gobind Singh, the tenth Sikh Guru, born here on 22 December 1666. It is one of the five Takhts (seats of authority) of Sikhism.",
-    points: [
-      "Guru Nanak and Guru Tegh Bahadur also visited Patna.",
-      "The present shrine was built in the 1950s.",
-      "It attracts Sikh pilgrims from many places.",
-      "Respect temple customs and cover your head inside.",
-    ],
-    attractions: ["Takht Sri Harmandir Sahib", "Langar hall", "Heritage relics"],
-  },
-  "Bihar Museum": {
-    description: "Bihar Museum is a modern museum on Bailey Road in Patna.",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdqJF3W-iZBrRRNRmQIyvtwGHxf0Xj4tRKgJXja3T0Og&s=10",
-    imageAlt: "Bihar Museum building in Patna",
-    famous: "The museum opened in stages from 2015, and all galleries were open by October 2017. Its best-known object is the ancient Didarganj Yakshi sculpture.",
-    points: [
-      "It has history, art, regional and contemporary galleries.",
-      "It also has a Bihari Diaspora gallery.",
-      "There is a children's section.",
-      "Gallery A covers the Mauryan period and Ashoka.",
-    ],
-    attractions: ["Didarganj Yakshi", "History galleries", "Children's gallery"],
-  },
-};
-
-const cityPlaces = {
-  Patna: ["Golghar", "Kumrahar", "Khuda Bakhsh Library", "Patna Sahib", "Bihar Museum"],
-  Rajgir: ["Gridhakuta", "Cyclopean Wall", "Vishwa Shanti Stupa", "Hot springs", "Venuvan"],
-};
-
-const categories = [
-  "All",
-  "Historical Places",
-  "Religious Places",
-  "Nature and Wildlife",
-  "Adventure Tourism",
-  "Museums and Culture",
-];
-
-const coords = {
-  "Bodh Gaya": [24.6961, 84.9869],
-  "Nalanda University": [25.1357, 85.4438],
-  Rajgir: [25.0278, 85.4208],
-  Patna: [25.5941, 85.1376],
-  Vaishali: [25.9960, 85.1280],
-  Vikramshila: [25.3250, 87.2733],
-  "Valmiki National Park": [27.4333, 84.0833],
-  Pawapuri: [25.0833, 85.5333],
-  "Kesaria Stupa": [26.3453, 84.8606],
-  "Barabar Caves": [25.0050, 85.0633],
-  "Rohtas Fort": [24.9506, 84.0314],
-  "Kakolat Waterfall": [24.7239, 85.7625],
-  "Mundeshwari Temple": [24.9967, 83.6175],
-  "Patna Sahib": [25.6094, 85.2280],
-  "Bihar Museum": [25.6018, 85.1180],
-};
+const placeNames = places.map(([n]) => n);
 
 const weatherText = (code) => {
   if (code === 0) return "Clear";
@@ -405,81 +174,235 @@ function TripCalculator() {
   );
 }
 
-function answerQuestion(q) {
-  const text = q.toLowerCase();
-  const names = places.map(([n]) => n);
-  const hit = names.find((n) =>
-    n.toLowerCase().split(" ").some((w) => w.length > 3 && text.includes(w))
-  );
-  const has = (...w) => w.some((x) => text.includes(x));
+// Other names people use for each destination. Longest match wins, so
+// "patna sahib" is found before "patna".
+const ALIASES = {
+  "bodhgaya": "Bodh Gaya",
+  "mahabodhi": "Bodh Gaya",
+  "bodhi tree": "Bodh Gaya",
+  "nalanda": "Nalanda University",
+  "rajagriha": "Rajgir",
+  "gridhakuta": "Rajgir",
+  "vishwa shanti stupa": "Rajgir",
+  "takht": "Patna Sahib",
+  "gurdwara": "Patna Sahib",
+  "didarganj": "Bihar Museum",
+  "golghar": "Patna",
+  "kumrahar": "Patna",
+  "pataliputra": "Patna",
+  "valmiki": "Valmiki National Park",
+  "valmiki tiger reserve": "Valmiki National Park",
+  "jal mandir": "Pawapuri",
+  "kesaria": "Kesaria Stupa",
+  "barabar": "Barabar Caves",
+  "rohtas": "Rohtas Fort",
+  "rohtasgarh": "Rohtas Fort",
+  "kakolat": "Kakolat Waterfall",
+  "mundeshwari": "Mundeshwari Temple",
+};
 
-  if (has("price", "cost", "budget", "rate", "van", "taxi", "hotel")) {
-    return "Use the Trip Cost Calculator section on this page. Enter the hotel and van rates you get from the owner, and it gives the total and the cost per person. Each destination also has links to find hotels and transport nearby.";
+// Find destinations mentioned in a question, in the order they were written.
+function findPlaces(text) {
+  let t = " " + text.toLowerCase().replace(/[^a-z0-9 ]/g, " ") + " ";
+  const keys = [...placeNames.map((n) => n.toLowerCase()), ...Object.keys(ALIASES)].sort(
+    (a, b) => b.length - a.length
+  );
+  const found = [];
+  for (const k of keys) {
+    const needle = " " + k + " ";
+    const idx = t.indexOf(needle);
+    if (idx === -1) continue;
+    const name = ALIASES[k] || placeNames.find((n) => n.toLowerCase() === k);
+    if (name && !found.some((f) => f.name === name)) found.push({ name, idx });
+    t = t.slice(0, idx) + " ".repeat(needle.length) + t.slice(idx + needle.length);
   }
-  if (has("weather", "rain", "safe", "when", "temperature")) {
-    return hit
-      ? `Open ${hit} and scroll to the 5-day forecast, or check the Travel Weather section. It marks each place Good, Caution or Avoid.`
-      : "See the Travel Weather section. It shows a 5-day forecast for every destination and marks each one Good, Caution or Avoid.";
-  }
-  if (hit) {
-    const d = placeDetails[hit];
-    if (has("visit", "see", "explore", "attraction", "things", "do")) {
-      return `At ${hit} you can see: ${d.attractions.join(", ")}.`;
-    }
-    if (has("where", "location", "reach", "map", "route")) {
-      return `Open ${hit} and use the Location box to get directions on Google Maps.`;
-    }
-    return `${d.description} ${d.famous}`;
-  }
-  const cats = {
-    historical: "Historical Places",
-    history: "Historical Places",
-    religious: "Religious Places",
-    temple: "Religious Places",
-    pilgrim: "Religious Places",
-    wildlife: "Nature and Wildlife",
-    nature: "Nature and Wildlife",
-    waterfall: "Adventure Tourism",
-    adventure: "Adventure Tourism",
-    museum: "Museums and Culture",
-    culture: "Museums and Culture",
-  };
-  const key = Object.keys(cats).find((k) => text.includes(k));
-  if (key) {
-    const list = places.filter(([, t]) => t === cats[key]).map(([n]) => n);
-    return `${cats[key]} in this guide: ${list.join(", ")}.`;
-  }
-  if (has("hello", "hi", "namaste", "hey")) {
-    return "Namaste! Ask me about any Bihar destination, what to see, or how to plan costs and weather.";
-  }
-  return "I can answer about the destinations in this site, for example: What is Bodh Gaya famous for? What can I see in Rajgir? Which are religious places?";
+  return found.sort((a, b) => a.idx - b.idx).map((f) => f.name);
 }
 
-function AskBihar() {
+const CATEGORY_WORDS = {
+  historical: "Historical Places",
+  history: "Historical Places",
+  ancient: "Historical Places",
+  religious: "Religious Places",
+  temple: "Religious Places",
+  temples: "Religious Places",
+  pilgrim: "Religious Places",
+  pilgrimage: "Religious Places",
+  wildlife: "Nature and Wildlife",
+  nature: "Nature and Wildlife",
+  waterfall: "Adventure Tourism",
+  waterfalls: "Adventure Tourism",
+  adventure: "Adventure Tourism",
+  museum: "Museums and Culture",
+  museums: "Museums and Culture",
+  culture: "Museums and Culture",
+};
+
+// Returns { text, add? }. "add" is a list of places the chat can add to the trip.
+function answerQuestion(q) {
+  const lower = q.toLowerCase();
+  const words = new Set(lower.match(/[a-z]+/g) || []);
+  const has = (...w) => w.some((x) => (x.includes(" ") ? lower.includes(x) : words.has(x)));
+  const hits = findPlaces(q);
+  const km = (n) => Math.round(n);
+
+  // 1. Distance and travel time
+  if ((hits.length >= 2 && has("far", "distance", "km", "kilometres", "kilometers", "between")) ||
+      (hits.length === 1 && has("far", "distance"))) {
+    const [a, b] = hits.length >= 2 ? [hits[0], hits[1]] : ["Patna", hits[0]];
+    if (a === b) {
+      return { text: "Patna is the usual starting point. Ask about another destination, for example: How far is Rajgir from Patna?" };
+    }
+    const road = roadKm(coords[a], coords[b]);
+    const straight = haversineKm(coords[a], coords[b]);
+    return {
+      text: `${a} to ${b}: about ${km(road)} km by road (${km(straight)} km in a straight line), roughly ${formatHours(driveHours(road))} of driving. These are estimates from map coordinates, so check Google Maps for the live route.`,
+    };
+  }
+
+  // 2. Trip planning
+  if (has("plan", "itinerary", "trip", "route", "tour", "schedule")) {
+    if (hits.length >= 2) {
+      const order = optimiseOrder(hits, coords, hits[0]);
+      const total = pathKm(order, coords);
+      const days = splitIntoDays(order, coords, { maxDriveHours: 5, dayHours: 10 });
+      return {
+        text: `Suggested order: ${order.join(" → ")}. About ${km(total)} km and ${formatHours(driveHours(total))} of driving in total, which fits ${days.length} day${days.length > 1 ? "s" : ""} at a balanced pace. These are estimates.`,
+        add: order,
+      };
+    }
+    if (hits.length === 1) {
+      const near = nearbyPlaces(hits[0], coords, { limit: 3, maxKm: 150 });
+      return {
+        text: near.length
+          ? `Good idea. ${hits[0]} goes well with ${near.map((p) => p.name).join(", ")}. Add them in the Trip Planner and press Optimise route to get the order, distance and days.`
+          : `Add ${hits[0]} in the Trip Planner, then add other stops and press Optimise route.`,
+        add: [hits[0], ...near.map((p) => p.name)],
+      };
+    }
+    return {
+      text: "Use the Trip Planner section: add destinations, press Optimise route, and it gives the order, distance, driving time and a day-by-day plan. You can also ask me, for example: Plan a trip to Rajgir, Nalanda and Bodh Gaya.",
+    };
+  }
+
+  // 3. What is near a place
+  if (has("near", "nearby", "around", "close", "nearest") && hits.length === 1) {
+    const near = nearbyPlaces(hits[0], coords, { limit: 4, maxKm: 150 });
+    return {
+      text: near.length
+        ? `Near ${hits[0]}: ${near.map((p) => `${p.name} (about ${km(p.km * 1.3)} km by road)`).join(", ")}.`
+        : `No other destination in this guide is within about 150 km of ${hits[0]}.`,
+    };
+  }
+  if (has("near me", "nearest to me", "close to me")) {
+    return { text: "Press the Near me button in the Destinations section. It sorts the places by distance from your location. Your location stays in your browser." };
+  }
+
+  // 4. Tickets and timings for a place, then general costs
+  if (hits.length && has("ticket", "tickets", "entry", "fee", "fees", "timing", "timings", "hours", "open", "closed")) {
+    return { text: `Entry fees and opening hours at ${hits[0]} can change. Please check the official Bihar Tourism website (tourism.bihar.gov.in) before you go.` };
+  }
+  if (has("price", "prices", "cost", "budget", "rate", "rates", "van", "taxi", "hotel", "hotels", "cheap", "expensive")) {
+    return { text: "Use the Trip Cost Calculator section on this page. Enter the hotel and van rates you get from the owner, and it gives the total and the cost per person. The Trip Planner can set the number of days for you." };
+  }
+
+  // 5. Best season and weather
+  if (has("best time", "when to visit", "season", "month", "months")) {
+    return { text: "Bihar is generally most comfortable from October to March. Summers can pass 40°C and the monsoon brings heavy rain, so check the live 5-day forecast in the Travel Weather section before you go." };
+  }
+  if (has("weather", "rain", "safe", "temperature", "forecast", "hot", "cold", "fog")) {
+    return {
+      text: hits.length
+        ? `Open ${hits[0]} and scroll to the 5-day forecast, or check the Travel Weather section. It marks each place Good, Caution or Avoid.`
+        : "See the Travel Weather section. It shows a 5-day forecast for every destination and marks each one Good, Caution or Avoid.",
+    };
+  }
+
+  // 6. A specific place
+  if (hits.length) {
+    const d = placeDetails[hits[0]];
+    if (has("visit", "see", "explore", "attraction", "attractions", "things", "places", "highlights")) {
+      return { text: `At ${hits[0]} you can see: ${d.attractions.join(", ")}.` };
+    }
+    if (has("where", "location", "reach", "map", "directions", "address")) {
+      return { text: `Find ${hits[0]} on the Map section, or open it and use the Location box to get directions on Google Maps.` };
+    }
+    return { text: `${d.description} ${d.famous}` };
+  }
+
+  // 7. A category
+  const key = Object.keys(CATEGORY_WORDS).find((k) => words.has(k));
+  if (key) {
+    const list = places.filter(([, t]) => t === CATEGORY_WORDS[key]).map(([n]) => n);
+    return { text: `${CATEGORY_WORDS[key]} in this guide: ${list.join(", ")}.` };
+  }
+
+  if (words.has("bihar")) {
+    return { text: `Bihar is a centre of Buddhism and Jainism, home to the ancient universities of Nalanda and Vikramshila, and also has wildlife, waterfalls, forts, museums and Sikh heritage. This guide covers ${places.length} destinations. Ask about any of them.` };
+  }
+  if (has("hello", "hi", "hey", "namaste")) {
+    return { text: "Namaste! Ask me about any Bihar destination, how far places are, what is nearby, or ask me to plan a short trip." };
+  }
+  return {
+    text: "I can answer from the destinations on this site. Try: What is Bodh Gaya famous for? How far is Rajgir from Patna? What is near Vaishali? Plan a trip to Rajgir, Nalanda and Bodh Gaya.",
+  };
+}
+
+const CHAT_SUGGESTIONS = [
+  "What is Bodh Gaya famous for?",
+  "How far is Rajgir from Patna?",
+  "What is near Vaishali?",
+  "Plan a trip to Rajgir, Nalanda and Bodh Gaya",
+];
+
+function AskBihar({ onAddToTrip }) {
   const [messages, setMessages] = useState([
-    { from: "bot", text: "Namaste! Ask me about Bihar destinations, for example: What can I see in Rajgir?" },
+    { from: "bot", text: "Namaste! Ask me about Bihar destinations, distances, nearby places, or ask me to plan a short trip." },
   ]);
   const [input, setInput] = useState("");
 
+  function ask(q) {
+    const clean = q.trim();
+    if (!clean) return;
+    const reply = answerQuestion(clean);
+    setMessages((m) => [...m, { from: "me", text: clean }, { from: "bot", ...reply }]);
+    setInput("");
+  }
+
   function send(e) {
     e.preventDefault();
-    const q = input.trim();
-    if (!q) return;
-    setMessages((m) => [...m, { from: "me", text: q }, { from: "bot", text: answerQuestion(q) }]);
-    setInput("");
+    ask(input);
   }
 
   return (
     <div className="chat">
       <div className="chat-log" aria-live="polite">
         {messages.map((m, i) => (
-          <p key={i} className={`bubble ${m.from}`}>{m.text}</p>
+          <p key={i} className={`bubble ${m.from}`}>
+            {m.text}
+            {m.add && (
+              <button
+                type="button"
+                className="button bubble-action"
+                onClick={() => onAddToTrip(m.add)}
+              >
+                Add these {m.add.length} places to my trip
+              </button>
+            )}
+          </p>
+        ))}
+      </div>
+      <div className="trip-presets" style={{ marginBottom: 12 }}>
+        {CHAT_SUGGESTIONS.map((s) => (
+          <button key={s} type="button" className="chip" onClick={() => ask(s)}>
+            {s}
+          </button>
         ))}
       </div>
       <form onSubmit={send} className="chat-form">
         <input
           aria-label="Ask a question"
-          placeholder="Ask about a place, what to see, weather or cost..."
+          placeholder="Ask about a place, distance, what is nearby, or plan a trip..."
           value={input}
           onChange={(e) => setInput(e.target.value)}
         />
@@ -495,9 +418,59 @@ export default function App() {
   const [selected, setSelected] = useState(null);
   const [darkMode, setDarkMode] = useState(false);
   const [shareMessage, setShareMessage] = useState("");
-  const [cityView, setCityView] = useState(null);
   const [weather, setWeather] = useState(null);
   const [weatherError, setWeatherError] = useState(false);
+  const [calcKey, setCalcKey] = useState(0);
+  const [userPos, setUserPos] = useState(null);
+  const [nearMe, setNearMe] = useState(false);
+  const [geoMsg, setGeoMsg] = useState("");
+  const dialogRef = useRef(null);
+
+  // The trip lives in state, is saved in this browser, and can come from a share link (#trip=...).
+  const [trip, setTrip] = useState(() => {
+    const fromLink = tripFromHash(window.location.hash, placeNames);
+    if (fromLink.length) return fromLink;
+    try {
+      const saved = JSON.parse(localStorage.getItem("bihar-trip"));
+      if (Array.isArray(saved)) return saved.filter((n) => placeNames.includes(n));
+    } catch {
+      /* ignore broken saved data */
+    }
+    return [];
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("bihar-trip", JSON.stringify(trip));
+    } catch {
+      /* storage may be blocked */
+    }
+  }, [trip]);
+
+  // Opened from a share link: jump to the planner.
+  useEffect(() => {
+    if (tripFromHash(window.location.hash, placeNames).length) {
+      setTimeout(() => document.getElementById("trip")?.scrollIntoView(), 300);
+    }
+  }, []);
+
+  // Escape closes the destination window wherever the focus is.
+  useEffect(() => {
+    if (!selected) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") {
+        setSelected(null);
+        setShareMessage("");
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selected]);
+
+  // When another destination is opened from inside the window, start at the top.
+  useEffect(() => {
+    dialogRef.current?.scrollTo?.(0, 0);
+  }, [selected?.name]);
 
   useEffect(() => {
     const list = places.map(([n]) => coords[n]);
@@ -542,12 +515,65 @@ export default function App() {
     }
   }
 
-  const filtered = places.filter(([name, type]) => {
-    return (
-      name.toLowerCase().includes(search.toLowerCase()) &&
-      (category === "All" || type === category)
+  const typeOf = (name) => places.find(([n]) => n === name)?.[1] || "";
+  const openPlace = (name) => {
+    setShareMessage("");
+    setSelected({ name, type: typeOf(name) });
+  };
+  const toggleTrip = (name) =>
+    setTrip((t) => (t.includes(name) ? t.filter((n) => n !== name) : [...t, name]));
+  const addManyToTrip = (names) => {
+    setTrip((t) => [...t, ...names.filter((n) => !t.includes(n))]);
+    document.getElementById("trip")?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  function applyToCalculator({ days }) {
+    try {
+      const saved = JSON.parse(localStorage.getItem("bihar-calc")) || {};
+      localStorage.setItem("bihar-calc", JSON.stringify({ ...saved, days }));
+    } catch {
+      /* storage may be blocked */
+    }
+    setCalcKey((k) => k + 1); // remount the calculator so it reads the new days
+    document.getElementById("plan")?.scrollIntoView({ behavior: "smooth" });
+  }
+
+  function toggleNearMe() {
+    if (nearMe) {
+      setNearMe(false);
+      setGeoMsg("");
+      return;
+    }
+    if (!navigator.geolocation) {
+      setGeoMsg("Your browser cannot share its location.");
+      return;
+    }
+    setGeoMsg("Finding your location...");
+    navigator.geolocation.getCurrentPosition(
+      (p) => {
+        setUserPos([p.coords.latitude, p.coords.longitude]);
+        setNearMe(true);
+        setGeoMsg("Sorted by distance from you. Your location stays in your browser.");
+      },
+      () => setGeoMsg("Could not get your location. Allow location access and try again."),
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
     );
-  });
+  }
+
+  const filtered = places
+    .filter(([name, type]) => {
+      return (
+        name.toLowerCase().includes(search.toLowerCase()) &&
+        (category === "All" || type === category)
+      );
+    })
+    .sort((a, b) =>
+      nearMe && userPos
+        ? haversineKm(userPos, coords[a[0]]) - haversineKm(userPos, coords[b[0]])
+        : 0
+    );
+
+  const nearby = selected ? nearbyPlaces(selected.name, coords, { limit: 3, maxKm: 150 }) : [];
 
   return (
     <div className={`tourism ${darkMode ? "dark" : ""}`}>
@@ -1006,6 +1032,8 @@ export default function App() {
             <a href="#home">Home</a>
             <a href="#intro">Introduction</a>
             <a href="#destinations">Destinations</a>
+            <a href="#map">Map</a>
+            <a href="#trip">Trip{trip.length ? ` (${trip.length})` : ""}</a>
             <a href="#weather">Weather</a>
             <a href="#plan">Cost</a>
             <a href="#ask">Ask</a>
@@ -1034,7 +1062,7 @@ export default function App() {
 
             <p className="subtitle">
               Ancient universities, sacred temples, wildlife and rich culture.
-              Plan your trip with live weather and a cost calculator.
+              Plan your trip with an interactive map, a route planner, live weather and a cost calculator.
             </p>
 
             <div className="actions">
@@ -1111,6 +1139,20 @@ export default function App() {
             </select>
           </div>
 
+          <div className="filters" style={{ margin: "0 0 12px" }}>
+            <button
+              type="button"
+              className={`button secondary${nearMe ? " is-on" : ""}`}
+              aria-pressed={nearMe}
+              onClick={toggleNearMe}
+            >
+              {nearMe ? "📍 Near me: on" : "📍 Near me"}
+            </button>
+          </div>
+          <p role="status" aria-live="polite" className="muted" style={{ margin: "0 0 8px" }}>
+            {geoMsg}
+          </p>
+
           <p className="muted">{filtered.length} destinations found</p>
 
           <div className="grid">
@@ -1130,16 +1172,25 @@ export default function App() {
                 <span className="tag">{type}</span>
 
                 <h3>{name}</h3>
+                {nearMe && userPos && (
+                  <p className="near-badge">
+                    ≈ {Math.round(roadKm(userPos, coords[name]))} km from you by road
+                  </p>
+                )}
 
-                <button
-                  className="button secondary"
-                  onClick={() => {
-                    setShareMessage("");
-                    setSelected({ name, type });
-                  }}
-                >
-                  View destination →
-                </button>
+                <div className="card-actions">
+                  <button className="button secondary" onClick={() => openPlace(name)}>
+                    View destination →
+                  </button>
+                  <button
+                    type="button"
+                    className={`button${trip.includes(name) ? " is-on" : ""}`}
+                    aria-pressed={trip.includes(name)}
+                    onClick={() => toggleTrip(name)}
+                  >
+                    {trip.includes(name) ? "✓ In trip" : "+ Add to trip"}
+                  </button>
+                </div>
               </article>
             ))}
           </div>
@@ -1178,6 +1229,43 @@ export default function App() {
           </div>
         </section>
 
+        <section id="map" className="content">
+          <div className="section-head">
+            <p className="eyebrow">Interactive map</p>
+            <h2>All destinations on one map</h2>
+            <p className="muted">
+              Tap a pin for details or to add it to your trip. Pins in your trip are numbered
+              and joined by a dashed route.
+            </p>
+          </div>
+          <BiharMap
+            places={places}
+            coords={coords}
+            trip={trip}
+            onOpen={openPlace}
+            onToggleTrip={toggleTrip}
+          />
+        </section>
+
+        <section id="trip" className="content">
+          <div className="section-head">
+            <p className="eyebrow">Trip planner</p>
+            <h2>Plan your route</h2>
+            <p className="muted">
+              Build a list of stops. We find a short route, estimate the distance and driving
+              time, and split it into days.
+            </p>
+          </div>
+          <TripPlanner
+            trip={trip}
+            setTrip={setTrip}
+            allNames={placeNames}
+            coords={coords}
+            onOpen={openPlace}
+            onApplyToCalculator={applyToCalculator}
+          />
+        </section>
+
         <section id="weather" className="content">
           <h2>Travel weather: where can I go?</h2>
           <p className="muted">
@@ -1194,13 +1282,7 @@ export default function App() {
                     <span className={`tag lvl${st.level}`}>{st.label}</span>
                     <h3>{name}</h3>
                     <p className="muted">{st.note}</p>
-                    <button
-                      className="button secondary"
-                      onClick={() => {
-                        setShareMessage("");
-                        setSelected({ name, type: places[i][1] });
-                      }}
-                    >
+                    <button className="button secondary" onClick={() => openPlace(name)}>
                       See forecast →
                     </button>
                   </article>
@@ -1215,15 +1297,15 @@ export default function App() {
           <p className="muted">
             Add your hotel, tourist van, food and ticket prices to estimate the total.
           </p>
-          <TripCalculator />
+          <TripCalculator key={calcKey} />
         </section>
 
         <section id="ask" className="content">
           <h2>Ask about Bihar</h2>
           <p className="muted">
-            A simple guide that answers from the destination information on this site.
+            Ask about places, distances, nearby stops, or have a short trip planned. Answers come from the data on this site, not from an AI model.
           </p>
-          <AskBihar />
+          <AskBihar onAddToTrip={addManyToTrip} />
         </section>
 
         <section id="about" className="content">
@@ -1237,7 +1319,7 @@ export default function App() {
 
             <p className="muted">
               This is the first frontend version. Photos, verified travel
-              information, accounts, maps and secure booking integrations
+              information, accounts and secure booking integrations
               will be added separately. Bookings and payments are not
               available yet.
             </p>
@@ -1256,6 +1338,8 @@ export default function App() {
             <a href="#home">Home</a>
             <a href="#intro">Introduction</a>
             <a href="#destinations">Destinations</a>
+            <a href="#map">Map</a>
+            <a href="#trip">Trip planner</a>
             <a href="#weather">Weather</a>
             <a href="#plan">Cost calculator</a>
             <a href="#ask">Ask about Bihar</a>
@@ -1281,6 +1365,7 @@ export default function App() {
       {selected && (
         <div className="overlay" onClick={() => setSelected(null)}>
           <section
+            ref={dialogRef}
             className="dialog big"
             role="dialog"
             aria-modal="true"
@@ -1447,6 +1532,20 @@ export default function App() {
               )}
             </div>
 
+            {nearby.length > 0 && (
+              <>
+                <h3>Nearby destinations</h3>
+                <div className="nearby-list">
+                  {nearby.map((p) => (
+                    <button key={p.name} type="button" onClick={() => openPlace(p.name)}>
+                      {p.name}
+                      <small>about {Math.round(p.km * 1.3)} km by road</small>
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
+
             <p className="muted">
               Please check current opening hours, entry fees and
               access rules before visiting. Online bookings and package
@@ -1454,6 +1553,15 @@ export default function App() {
             </p>
 
             <div className="actions">
+              <button
+                type="button"
+                className={`button${trip.includes(selected.name) ? " is-on" : ""}`}
+                aria-pressed={trip.includes(selected.name)}
+                onClick={() => toggleTrip(selected.name)}
+              >
+                {trip.includes(selected.name) ? "✓ In my trip (remove)" : "+ Add to my trip"}
+              </button>
+
               <button
                 type="button"
                 className="button secondary"
@@ -1482,45 +1590,6 @@ export default function App() {
         </div>
       )}
 
-      {cityView && cityPlaces[cityView] && (
-        <div
-          className="overlay"
-          style={{ zIndex: 60 }}
-          onClick={() => setCityView(null)}
-        >
-          <section
-            className="dialog"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="city-title"
-            onClick={(event) => event.stopPropagation()}
-            onKeyDown={(event) => {
-              if (event.key === "Escape") {
-                setCityView(null);
-              }
-            }}
-          >
-            <h2 id="city-title">Places in {cityView}</h2>
-
-            <ul>
-              {cityPlaces[cityView].map((place) => (
-                <li key={place}>{place}</li>
-              ))}
-            </ul>
-
-            <div className="actions">
-              <button
-                autoFocus
-                type="button"
-                className="button"
-                onClick={() => setCityView(null)}
-              >
-                Close
-              </button>
-            </div>
-          </section>
-        </div>
-      )}
     </div>
   );
 }

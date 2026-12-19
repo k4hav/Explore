@@ -1,0 +1,192 @@
+/* Styles for the map, trip planner and extra features.
+   They use the CSS variables that App.jsx defines on .tourism, so light and dark mode work. */
+
+/* ---------- Map ---------- */
+.tourism .bihar-map {
+  height: 520px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  isolation: isolate; /* keeps Leaflet's z-index values below the sticky header */
+}
+.tourism.dark .bihar-map .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9);
+}
+.tourism .bihar-map .leaflet-popup-content-wrapper,
+.tourism .bihar-map .leaflet-popup-tip {
+  background: var(--card);
+  color: var(--text);
+}
+.tourism .bm-pin-wrap { background: none; border: none; }
+.tourism .bm-pin {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--pin);
+  border: 3px solid #fff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font: 700 13px/1 "Poppins", sans-serif;
+}
+.tourism .bm-pin.bm-pin-on { outline: 3px solid #e8832a; }
+.tourism .bm-popup { display: grid; gap: 6px; min-width: 170px; font-family: "Poppins", "Segoe UI", Arial, sans-serif; }
+.tourism .bm-popup span { font-size: 12px; font-weight: 600; }
+.tourism .bm-popup-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.tourism .bm-popup-actions button {
+  border: 1px solid var(--primary);
+  background: transparent;
+  color: var(--primary);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font: 600 12px/1.2 inherit;
+  cursor: pointer;
+}
+.tourism .bm-popup-actions button.bm-on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tourism .bm-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.tourism .bm-legend li { display: flex; align-items: center; gap: 6px; }
+.tourism .bm-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.tourism .bm-dot-trip { background: #fff; border: 3px solid #e8832a; }
+
+/* ---------- Trip planner ---------- */
+.tourism .trip {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+.tourism .trip-top { display: grid; gap: 16px; }
+.tourism .trip-add {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+.tourism .trip label { display: grid; gap: 6px; font-weight: 500; font-size: 13px; }
+.tourism .trip-presets { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tourism .chip {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font: 500 13px/1.2 inherit;
+  cursor: pointer;
+}
+.tourism .chip:hover { border-color: var(--accent); color: var(--accent); }
+.tourism .trip-empty { margin: 20px 0 4px; color: var(--muted); }
+.tourism .trip-body {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 22px;
+  margin-top: 22px;
+}
+.tourism .trip-stops { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; align-content: start; }
+.tourism .trip-stops li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+}
+.tourism .trip-num {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  border-radius: 50%;
+  flex: none;
+}
+.tourism .trip-name {
+  flex: 1;
+  text-align: left;
+  border: none;
+  background: none;
+  color: var(--primary);
+  font: 600 15px/1.3 inherit;
+  cursor: pointer;
+  padding: 2px;
+}
+.tourism .trip-name:hover { text-decoration: underline; }
+.tourism .trip-ctrls { display: flex; gap: 4px; }
+.tourism .trip-ctrls button {
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  border-radius: 8px;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.tourism .trip-ctrls button:disabled { opacity: 0.35; cursor: not-allowed; }
+.tourism .trip-summary {
+  background: linear-gradient(140deg, var(--primary-dark), #0f4c81);
+  color: #fff;
+  border-radius: 18px;
+  padding: 22px;
+}
+.tourism .trip-summary h3 { margin: 0 0 12px; }
+.tourism .trip-figures { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+.tourism .trip-figures div { text-align: center; }
+.tourism .trip-figures strong { display: block; font-size: 18px; color: #ffd27b; }
+.tourism .trip-figures span { font-size: 12px; color: #cfe3fa; }
+.tourism .trip-summary label { color: #dcecff; margin-bottom: 14px; }
+.tourism .trip-summary .actions { margin-top: 6px; gap: 10px; }
+.tourism .trip-summary .button { padding: 10px 16px; font-size: 13px; }
+.tourism .trip-summary .secondary { color: #fff; border-color: #fff; }
+.tourism .trip-summary .secondary:hover { background: #fff; color: var(--primary-dark); }
+.tourism .trip-note { margin: 10px 0 0; font-size: 13px; }
+.tourism .trip-summary .trip-note { color: #cfe3fa; }
+.tourism .trip-days { margin-top: 26px; }
+.tourism .trip-day-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.tourism .trip-day { border: 1px solid var(--line); border-radius: 14px; padding: 16px; background: var(--bg); }
+.tourism .trip-day h4 { margin: 0 0 8px; display: grid; gap: 2px; }
+.tourism .trip-day h4 span { font-size: 12px; font-weight: 500; color: var(--muted); }
+.tourism .trip-day ul { margin: 0; padding-left: 18px; display: grid; gap: 10px; }
+.tourism .trip-leg { display: block; font-size: 12px; color: var(--muted); }
+.tourism .trip-disclaimer { margin-top: 18px; font-size: 12px; }
+
+/* ---------- Near me / destination extras ---------- */
+.tourism .near-badge { font-size: 13px; color: var(--muted); margin: 0 0 4px; }
+.tourism .card-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+.tourism .card-actions .button { padding: 9px 16px; }
+.tourism .button.is-on { background: #176b2c; }
+.tourism .nearby-list { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 18px; }
+.tourism .nearby-list button {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 8px 14px;
+  font: 500 14px/1.3 inherit;
+  cursor: pointer;
+  text-align: left;
+}
+.tourism .nearby-list button:hover { border-color: var(--accent); }
+.tourism .nearby-list small { display: block; color: var(--muted); }
+
+/* ---------- Chat extras ---------- */
+.tourism .bubble .bubble-action { display: block; margin-top: 8px; padding: 7px 14px; font-size: 12px; }
+
+@media (max-width: 700px) {
+  .tourism .bihar-map { height: 420px; }
+  .tourism .trip { padding: 16px; }
+}
